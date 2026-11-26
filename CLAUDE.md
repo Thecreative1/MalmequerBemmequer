@@ -64,6 +64,7 @@ O visual é o de um fabricante: **o rosa vem do logotipo e funde-se com ele; o r
 ## Armadilhas conhecidas
 
 - As fotos vestidas (`img/modelo-*.jpg`) têm versões WebP (`.webp` com 1000 px e `-600.webp`), servidas por `<picture>` em `_templates/index.html`. Ao trocar uma foto, gerar também as duas WebP com o mesmo nome.
+- A imagem de partilha (`og:image`) é `img/partilha.jpg`, 1200 × 630, feita a partir de `tools/imagem-partilha.html`: logótipo ao centro (para sobreviver ao recorte quadrado das pré-visualizações), duas fotos vestidas dos lados e a faixa do cós, sem texto a traduzir. Ao trocar essas fotos, voltar a gerá-la: capturar a página com o Edge sem janela (`msedge --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=partilha.png <caminho do html>`) e gravar como JPG com menos de 160 KB.
 - `_templates/404.html` gera uma só página 404 para os três idiomas (o GitHub Pages serve-a em qualquer endereço em falta): caminhos absolutos e `noindex`.
 - **Catálogo em construção**: enquanto `CATALOG_READY` em `site.js` for `false`, o site não mostra modelos, filtros nem lista de pedido; mostra o aviso e encaminha para o WhatsApp. Os modelos têm blocos `<!--ready-->` e `<!--building-->`, e o gerador fica só com os do modo ativo. Para publicar o catálogo: passar a `true` e voltar a gerar.
 - `googlee5f53c7884dc1364.html` e `BingSiteAuth.xml` são as verificações do Google Search Console e do Bing Webmaster Tools: não apagar nem editar.

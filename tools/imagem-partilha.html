@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  Imagem de partilha (og:image), 1200 × 630: o que aparece quando alguém partilha o link
+  no WhatsApp, LinkedIn ou Facebook. O logótipo fica ao centro, para sobreviver ao recorte
+  quadrado das pré-visualizações pequenas. Sem texto a traduzir: só o nome da marca.
+  Para voltar a gerar img/partilha.jpg, ver CLAUDE.md ("Imagem de partilha").
+-->
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face {
+    font-family: "Schibsted Grotesk";
+    font-weight: 400 600;
+    src: url("../fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  }
+
+  :root {
+    --pink: #f4bdda;
+    --ink: #3f1229;
+    --photo: #f3f2f4;
+    --band: 62px;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html, body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--pink);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 340px 1fr 340px;
+    grid-template-rows: 1fr var(--band);
+    width: 1200px;
+    height: 630px;
+  }
+
+  .photo {
+    position: relative;
+    background: var(--photo);
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  /* Recorte em picô do elástico, como nas orlas rosa do site, aqui na vertical. */
+  .photo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+  }
+
+  .photo.left::after {
+    right: -1px;
+    background: radial-gradient(circle at 14px 12px, var(--pink) 11.5px, transparent 12px) 0 0 / 14px 24px repeat-y;
+  }
+
+  .photo.right::after {
+    left: -1px;
+    background: radial-gradient(circle at 0 12px, var(--pink) 11.5px, transparent 12px) 0 0 / 14px 24px repeat-y;
+  }
+
+  .logo {
+    display: grid;
+    place-items: center;
+  }
+
+  .logo img {
+    width: 450px;
+    height: auto;
+  }
+
+  .waistband {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--pink);
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .flower {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5.5' r='4'/%3E%3Ccircle cx='18.2' cy='10' r='4'/%3E%3Ccircle cx='15.8' cy='17.3' r='4'/%3E%3Ccircle cx='8.2' cy='17.3' r='4'/%3E%3Ccircle cx='5.8' cy='10' r='4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5.5' r='4'/%3E%3Ccircle cx='18.2' cy='10' r='4'/%3E%3Ccircle cx='15.8' cy='17.3' r='4'/%3E%3Ccircle cx='8.2' cy='17.3' r='4'/%3E%3Ccircle cx='5.8' cy='10' r='4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="photo left"><img src="../img/modelo-renda.jpg" alt=""></div>
+    <div class="logo"><img src="../mmqbmq.png" alt=""></div>
+    <div class="photo right"><img src="../img/modelo-nude.jpg" alt=""></div>
+    <div class="waistband" id="waistband"></div>
+  </div>
+  <script>
+    const pair = '<span>malmequer</span><span class="flower"></span><span>bem me quer</span><span class="flower"></span>';
+    document.getElementById("waistband").innerHTML = pair.repeat(4);
+  </script>
+</body>
+</html>

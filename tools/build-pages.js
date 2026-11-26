@@ -67,10 +67,14 @@ function buildHead(language, page, text) {
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${pageUrl(language, page)}">`,
-    `<meta property="og:image" content="${SITE_URL}mmqbmq.png">`,
+    // Imagem de partilha: feita a partir de tools/imagem-partilha.html (ver CLAUDE.md).
+    `<meta property="og:image" content="${SITE_URL}img/partilha.jpg">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${escapeHtml(text.shareImageAlt)}">`,
     `<meta property="og:locale" content="${language.locale}">`,
     ...LANGUAGES.filter((entry) => entry !== language).map((entry) => `<meta property="og:locale:alternate" content="${entry.locale}">`),
-    `<meta name="twitter:card" content="summary">`
+    `<meta name="twitter:card" content="summary_large_image">`
   ];
 
   if (page.organization) {
