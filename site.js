@@ -167,7 +167,7 @@ const SITE_TEXT = {
     process3Desc: "Acordamos con usted las cantidades y el envío, y hacemos el seguimiento del pedido directamente, sin pasar por terceros.",
     aboutTitle: "Empresa nueva, oficio de muchos años.",
     aboutBody1: "Malmequer bem me quer nació en Guimarães, en el Valle del Ave, de la mano de Jorge Mendes. La empresa es reciente; la experiencia, no. Tras muchos años trabajando en el sector, dio el paso que faltaba y abrió su propia confección.",
-    aboutBody2: "Somos una empresa familiar: su madre y su hermana también trabajan aquí. Fabricamos bragas de mujer, todas hechas en Portugal, sin intermediarios entre la producción y su tienda. Cuando habla con nosotros, habla con quien fabrica.",
+    aboutBody2: "Somos una empresa familiar: la madre y la hermana del fundador también trabajan aquí. Fabricamos bragas de mujer, todas hechas en Portugal, sin intermediarios entre la producción y su tienda. Cuando habla con nosotros, habla con quien fabrica.",
     aboutBody3: "Trabajamos con tiendas y distribuidores en Portugal y España, y estudiamos otros mercados bajo consulta. Las condiciones se definen caso por caso, según el perfil y el volumen de cada cliente. Lo que se acuerda, se cumple.",
     aboutNote: "Hay quien deshoja la margarita. Nosotros nos quedamos con la respuesta: bem me quer, me quiere.",
     aboutAlt: "Mujer con modelo negro de pequeño estampado floral, visto de frente, de lado y de espalda",
@@ -669,6 +669,14 @@ function setupMenu() {
   window.addEventListener("resize", () => {
     if (window.innerWidth > 860) {
       closeMenu();
+    }
+  });
+
+  // Escape fecha o menu e devolve o foco ao botão, para quem navega com o teclado.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navPanel.classList.contains("is-open")) {
+      closeMenu();
+      menuButton.focus();
     }
   });
 
