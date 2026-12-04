@@ -1,2 +1,3 @@
 # Configuração local do Claude Code (permissões desta máquina)
 .claude/settings.local.json
+tools/catalogo-pdf/

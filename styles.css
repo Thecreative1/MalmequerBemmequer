@@ -587,6 +587,13 @@ p {
   object-fit: cover;
 }
 
+/* Desenho técnico (linha maxi): inteiro, sem recorte. */
+.line-row img[src$=".svg"] {
+  padding: 10px 6px;
+  background: var(--paper);
+  object-fit: contain;
+}
+
 .line-row h3 {
   font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 600;
@@ -619,6 +626,29 @@ p {
   margin-bottom: 24px;
   font-size: 19px;
   line-height: 1.45;
+}
+
+/* Aviso de catálogo ainda em preparação, com a etiqueta cosida das referências. */
+.wip-note {
+  max-width: 62ch;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.wip-label {
+  display: inline-block;
+  margin: 3px 8px 3px 3px;
+  padding: 1px 8px;
+  border: 1px dashed var(--ink);
+  background: var(--pink-soft);
+  box-shadow: 0 0 0 3px var(--pink-soft);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 /* Produtos */
@@ -665,11 +695,35 @@ p {
   background: var(--photo);
 }
 
-.product-media img {
+.product-media > img:first-child {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   background: var(--photo);
+}
+
+/* Linha maxi: desenho técnico com a malha real num círculo, orlado de rosa como uma lupa. */
+.product-media.is-flat {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.product-media.is-flat > img:first-child {
+  aspect-ratio: auto;
+  width: 84%;
+  margin: 7% 0 0 8%;
+  object-fit: contain;
+}
+
+.product-swatch {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--pink), 0 0 0 5px var(--ink);
 }
 
 .product-title {
@@ -1300,7 +1354,7 @@ body.has-request-list .floating-whatsapp {
 /* Movimento: só ao passar o rato, nunca ao ler. */
 
 .wall-item img,
-.product-media img,
+.product-media > img:first-child,
 .line-row img,
 .line-row h3 {
   transition: transform 0.5s var(--ease-out);
@@ -1348,7 +1402,7 @@ body.has-request-list .floating-whatsapp {
   }
 
   .wall-item:hover img,
-  .product-card:hover .product-media img {
+  .product-card:hover .product-media > img:first-child {
     transform: scale(1.04);
   }
 
@@ -1732,7 +1786,7 @@ body.has-request-list .floating-whatsapp {
   }
 
   .wall-item:hover img,
-  .product-card:hover .product-media img,
+  .product-card:hover .product-media > img:first-child,
   a.line-row:hover img,
   a.line-row:hover h3,
   .floating-whatsapp:hover {

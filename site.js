@@ -3,7 +3,7 @@ const SITE_LANGUAGES = ["pt", "es", "en"];
 
 // Enquanto for false, o site diz "catálogo em construção": sem modelos, filtros nem lista de pedido.
 // Quando o catálogo estiver pronto, passar a true e voltar a gerar (node tools/build-pages.js).
-const CATALOG_READY = false;
+const CATALOG_READY = true;
 
 const SITE_TEXT = {
   pt: {
@@ -97,6 +97,10 @@ const SITE_TEXT = {
     listAdded: "Na lista",
     listAddAria: "Adicionar à lista: {item}",
     listRemoveAria: "Remover da lista: {item}",
+    flatAlt: "Desenho técnico de {item}",
+    wipLabel: "Em atualização",
+    wipNote: "Este catálogo ainda está a ser preparado: estamos a acrescentar modelos, fotos e desenhos técnicos. Para a gama completa, peça-nos o catálogo em PDF pelo WhatsApp.",
+    swatchAlt: "Foto real da malha",
     listRegion: "Lista de pedido",
     listTitle: "A sua lista de pedido",
     listHint: "Enviamos-lhe as condições destas referências por WhatsApp. Pedir condições não é fazer uma encomenda.",
@@ -210,6 +214,10 @@ const SITE_TEXT = {
     listAdded: "En la lista",
     listAddAria: "Añadir a la lista: {item}",
     listRemoveAria: "Quitar de la lista: {item}",
+    flatAlt: "Dibujo técnico de {item}",
+    wipLabel: "En actualización",
+    wipNote: "Este catálogo todavía se está preparando: estamos añadiendo modelos, fotos y dibujos técnicos. Para la gama completa, pídanos el catálogo en PDF por WhatsApp.",
+    swatchAlt: "Foto real del tejido",
     listRegion: "Lista de pedido",
     listTitle: "Su lista de pedido",
     listHint: "Le enviamos las condiciones de estas referencias por WhatsApp. Pedir condiciones no es hacer un pedido en firme.",
@@ -323,6 +331,10 @@ const SITE_TEXT = {
     listAdded: "On your list",
     listAddAria: "Add to list: {item}",
     listRemoveAria: "Remove from list: {item}",
+    flatAlt: "Technical drawing of {item}",
+    wipLabel: "Being updated",
+    wipNote: "This catalogue is still being prepared: we are adding styles, photos and technical drawings. For the full range, ask us for the PDF catalogue on WhatsApp.",
+    swatchAlt: "Actual photo of the fabric",
     listRegion: "Request list",
     listTitle: "Your request list",
     listHint: "We will send you terms for these references over WhatsApp. Asking for terms is not placing an order.",
@@ -361,7 +373,7 @@ const CATEGORY_META = {
     en: { name: "Lace", description: "More detailed finishes, to round out the range with finer pieces." }
   },
   maxi: {
-    image: "img/linha-maxi.jpg",
+    image: "img/contorno/mmq-04.svg",
     pt: { name: "Maxi", description: "Cintura alta e maior cobertura, para a clientela que prefere um corte mais subido." },
     es: { name: "Maxi", description: "Talle alto y mayor cobertura, para la clientela que prefiere un corte más alto." },
     en: { name: "Maxi", description: "High waist and fuller coverage, for customers who prefer a higher cut." }
@@ -407,6 +419,8 @@ const PRODUCTS = [
     category: "maxi",
     featured: true,
     image: "catalogo/25/tratadas/mmq-04.jpg",
+    flat: "img/contorno/mmq-04.svg",
+    swatch: "catalogo/25/malha/mmq-04.jpg",
     pt: { name: "Malmequer Maxi", desc: "Modelo maxi em tom cru, com textura às riscas." },
     es: { name: "Malmequer Maxi", desc: "Modelo maxi en tono crudo, con textura de rayas." },
     en: { name: "Malmequer Maxi", desc: "Maxi style in ecru, with a striped texture." }
@@ -443,6 +457,8 @@ const PRODUCTS = [
     category: "maxi",
     featured: false,
     image: "catalogo/25/tratadas/mmq-08.jpg",
+    flat: "img/contorno/mmq-08.svg",
+    swatch: "catalogo/25/malha/mmq-08.jpg",
     pt: { name: "Maxi Corações", desc: "Modelo maxi branco, com relevo de corações na malha." },
     es: { name: "Maxi Corazones", desc: "Modelo maxi blanco, con relieve de corazones en el tejido." },
     en: { name: "Maxi Hearts", desc: "White maxi style, with a raised heart pattern in the knit." }
@@ -461,6 +477,8 @@ const PRODUCTS = [
     category: "maxi",
     featured: false,
     image: "catalogo/25/tratadas/mmq-10.jpg",
+    flat: "img/contorno/mmq-10.svg",
+    swatch: "catalogo/25/malha/mmq-10.jpg",
     pt: { name: "Maxi Comfort", desc: "Tom cru com pequeno estampado floral e cós elástico." },
     es: { name: "Maxi Comfort", desc: "Tono crudo con pequeño estampado floral y cinturilla elástica." },
     en: { name: "Maxi Comfort", desc: "Ecru with a small floral print and an elastic waistband." }
@@ -905,14 +923,32 @@ function buildProductCard(product, lang) {
         <span class="product-code">${escapeHtml(product.id)}</span>
         <span>${escapeHtml(category.name)}</span>
       </div>
-      <div class="product-media">
-        <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(`${translated.name}: ${translated.desc}`)}" width="800" height="800" loading="lazy" decoding="async">
-      </div>
+      ${buildProductMedia(product, lang)}
       <h3 class="product-title">${escapeHtml(translated.name)}</h3>
       <p class="product-desc">${escapeHtml(translated.desc)}</p>
       ${buildListButton(product, lang)}
     </article>
   `;
+}
+
+// Linha maxi: em vez da foto, o contorno técnico da peça e um pormenor da malha real.
+function buildProductMedia(product, lang) {
+  const translated = product[lang];
+
+  if (product.flat) {
+    const text = SITE_TEXT[lang];
+    const flatAlt = `${text.flatAlt.replace("{item}", translated.name)}: ${translated.desc}`;
+    return `
+      <div class="product-media is-flat">
+        <img src="${escapeHtml(assetUrl(product.flat))}" alt="${escapeHtml(flatAlt)}" width="800" height="800" loading="lazy" decoding="async">
+        <img class="product-swatch" src="${escapeHtml(assetUrl(product.swatch))}" alt="${escapeHtml(text.swatchAlt)}" width="240" height="240" loading="lazy" decoding="async">
+      </div>`;
+  }
+
+  return `
+      <div class="product-media">
+        <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(`${translated.name}: ${translated.desc}`)}" width="800" height="800" loading="lazy" decoding="async">
+      </div>`;
 }
 
 function buildListButton(product, lang) {
