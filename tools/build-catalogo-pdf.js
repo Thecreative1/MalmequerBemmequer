@@ -119,6 +119,7 @@ function buildHtml(lang, data) {
   </section>`;
 
   const lines = Object.entries(CATEGORY_META)
+    .filter(([key]) => PRODUCTS.some((product) => product.category === key))
     .map(([key, meta]) => {
       const products = PRODUCTS.filter((product) => product.category === key);
       const hasFlat = products.some((product) => product.flat);

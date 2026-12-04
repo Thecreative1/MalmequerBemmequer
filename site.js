@@ -99,6 +99,9 @@ const SITE_TEXT = {
     listRemoveAria: "Remover da lista: {item}",
     flatAlt: "Desenho técnico de {item}",
     wipLabel: "Em atualização",
+    lineOnRequest: "Sob consulta",
+    zoomOpen: "Ampliar: {item}",
+    zoomClose: "Fechar",
     wipNote: "Este catálogo ainda está a ser preparado: estamos a acrescentar modelos, fotos e desenhos técnicos. Para a gama completa, peça-nos o catálogo em PDF pelo WhatsApp.",
     swatchAlt: "Foto real da malha",
     listRegion: "Lista de pedido",
@@ -216,6 +219,9 @@ const SITE_TEXT = {
     listRemoveAria: "Quitar de la lista: {item}",
     flatAlt: "Dibujo técnico de {item}",
     wipLabel: "En actualización",
+    lineOnRequest: "Bajo consulta",
+    zoomOpen: "Ampliar: {item}",
+    zoomClose: "Cerrar",
     wipNote: "Este catálogo todavía se está preparando: estamos añadiendo modelos, fotos y dibujos técnicos. Para la gama completa, pídanos el catálogo en PDF por WhatsApp.",
     swatchAlt: "Foto real del tejido",
     listRegion: "Lista de pedido",
@@ -333,6 +339,9 @@ const SITE_TEXT = {
     listRemoveAria: "Remove from list: {item}",
     flatAlt: "Technical drawing of {item}",
     wipLabel: "Being updated",
+    lineOnRequest: "On request",
+    zoomOpen: "Enlarge: {item}",
+    zoomClose: "Close",
     wipNote: "This catalogue is still being prepared: we are adding styles, photos and technical drawings. For the full range, ask us for the PDF catalogue on WhatsApp.",
     swatchAlt: "Actual photo of the fabric",
     listRegion: "Request list",
@@ -388,33 +397,6 @@ const CATEGORY_META = {
 
 const PRODUCTS = [
   {
-    id: "MMQ-01",
-    category: "essentials",
-    featured: true,
-    image: "catalogo/25/tratadas/mmq-01.jpg",
-    pt: { name: "Malmequer Básica", desc: "Modelo liso em bege, com cós elástico da marca." },
-    es: { name: "Malmequer Básica", desc: "Modelo liso en beige, con cinturilla elástica de la marca." },
-    en: { name: "Malmequer Básica", desc: "Plain style in beige, with a branded elastic waistband." }
-  },
-  {
-    id: "MMQ-02",
-    category: "lace",
-    featured: false,
-    image: "catalogo/25/tratadas/mmq-02.jpg",
-    pt: { name: "Clássica Renda", desc: "Modelo branco, com cós elástico da marca." },
-    es: { name: "Clásica Encaje", desc: "Modelo blanco, con cinturilla elástica de la marca." },
-    en: { name: "Classic Lace", desc: "White style, with a branded elastic waistband." }
-  },
-  {
-    id: "MMQ-03",
-    category: "essentials",
-    featured: false,
-    image: "catalogo/25/tratadas/mmq-03.jpg",
-    pt: { name: "Algodão Canelado", desc: "Modelo em tom marfim, com cós elástico da marca." },
-    es: { name: "Algodón Canalé", desc: "Modelo en tono marfil, con cinturilla elástica de la marca." },
-    en: { name: "Ribbed Cotton", desc: "Ivory style, with a branded elastic waistband." }
-  },
-  {
     id: "MMQ-04",
     category: "maxi",
     featured: true,
@@ -426,36 +408,9 @@ const PRODUCTS = [
     en: { name: "Malmequer Maxi", desc: "Maxi style in ecru, with a striped texture." }
   },
   {
-    id: "MMQ-05",
-    category: "lace",
-    featured: false,
-    image: "catalogo/25/tratadas/mmq-05.jpg",
-    pt: { name: "Maxi com Renda", desc: "Modelo branco, com cós de pontos pretos." },
-    es: { name: "Maxi con Encaje", desc: "Modelo blanco, con cinturilla de lunares negros." },
-    en: { name: "Maxi with Lace", desc: "White style, with a black dotted waistband." }
-  },
-  {
-    id: "MMQ-06",
-    category: "prints",
-    featured: true,
-    image: "catalogo/25/tratadas/mmq-06.jpg",
-    pt: { name: "Floral Cinza", desc: "Cinza com pequeno estampado floral e debruns a condizer." },
-    es: { name: "Floral Gris", desc: "Gris con pequeño estampado floral y ribetes a juego." },
-    en: { name: "Grey Floral", desc: "Grey with a small floral print and matching trims." }
-  },
-  {
-    id: "MMQ-07",
-    category: "prints",
-    featured: false,
-    image: "catalogo/25/tratadas/mmq-07.jpg",
-    pt: { name: "Floral Preta", desc: "Preto com pequeno estampado floral e debruns a condizer." },
-    es: { name: "Floral Negra", desc: "Negro con pequeño estampado floral y ribetes a juego." },
-    en: { name: "Black Floral", desc: "Black with a small floral print and matching trims." }
-  },
-  {
     id: "MMQ-08",
     category: "maxi",
-    featured: false,
+    featured: true,
     image: "catalogo/25/tratadas/mmq-08.jpg",
     flat: "img/contorno/mmq-08.svg",
     swatch: "catalogo/25/malha/mmq-08.jpg",
@@ -464,18 +419,9 @@ const PRODUCTS = [
     en: { name: "Maxi Hearts", desc: "White maxi style, with a raised heart pattern in the knit." }
   },
   {
-    id: "MMQ-09",
-    category: "lace",
-    featured: true,
-    image: "catalogo/25/tratadas/mmq-09.jpg",
-    pt: { name: "Renda Romântica", desc: "Modelo branco, com renda lateral." },
-    es: { name: "Encaje Romántico", desc: "Modelo blanco, con encaje lateral." },
-    en: { name: "Romantic Lace", desc: "White style, with side lace." }
-  },
-  {
     id: "MMQ-10",
     category: "maxi",
-    featured: false,
+    featured: true,
     image: "catalogo/25/tratadas/mmq-10.jpg",
     flat: "img/contorno/mmq-10.svg",
     swatch: "catalogo/25/malha/mmq-10.jpg",
@@ -502,6 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupWaistbands();
   setupFloatingWhatsapp();
   setupRequestList();
+  setupZoom();
   setupMenu();
   initializeCatalogState();
   refreshPage();
@@ -721,7 +668,8 @@ function initializeCatalogState() {
   const category = url.searchParams.get("categoria");
   const search = url.searchParams.get("busca") || url.searchParams.get("search") || "";
 
-  state.category = CATEGORY_META[category] ? category : "all";
+  // Só vale uma linha que tenha modelos no catálogo; um link antigo para outra mostra tudo.
+  state.category = PRODUCTS.some((product) => product.category === category) ? category : "all";
   state.search = search;
 }
 
@@ -799,6 +747,15 @@ function buildHomeCollections(lang) {
       `;
       }
 
+      // Linha ainda sem modelos no catálogo online: apresenta-se, sob consulta.
+      if (total === 0) {
+        return `
+        <div class="line-row">${content}
+          <span class="line-count is-muted">${escapeHtml(SITE_TEXT[lang].lineOnRequest)}</span>
+        </div>
+      `;
+      }
+
       return `
         <a class="line-row" href="catalogo.html?categoria=${encodeURIComponent(key)}">${content}
           <span class="line-count">${escapeHtml(formatReferenceCount(total, lang))}</span>
@@ -833,14 +790,20 @@ function renderCatalogFilters() {
   });
 }
 
+// Só as linhas com modelos. Com uma só linha não há nada a filtrar: fica vazio e o CSS esconde o bloco.
 function buildCatalogFilters(lang, activeCategory) {
+  const lines = Object.entries(CATEGORY_META).filter(([key]) => PRODUCTS.some((product) => product.category === key));
+  if (lines.length < 2) {
+    return "";
+  }
+
   const entries = [
     {
       key: "all",
       label: SITE_TEXT[lang].catalogAllFilter,
       count: PRODUCTS.length
     },
-    ...Object.entries(CATEGORY_META).map(([key, category]) => ({
+    ...lines.map(([key, category]) => ({
       key,
       label: category[lang].name,
       count: PRODUCTS.filter((product) => product.category === key).length
@@ -932,23 +895,82 @@ function buildProductCard(product, lang) {
 }
 
 // Linha maxi: em vez da foto, o contorno técnico da peça e um pormenor da malha real.
+// A imagem do cartão é um botão: ao clicar, abre o modelo em grande (setupZoom).
 function buildProductMedia(product, lang) {
   const translated = product[lang];
+  const text = SITE_TEXT[lang];
+  const zoom = `type="button" data-zoom="${escapeHtml(product.id)}" aria-label="${escapeHtml(text.zoomOpen.replace("{item}", `${translated.name} (${product.id})`))}"`;
 
   if (product.flat) {
-    const text = SITE_TEXT[lang];
     const flatAlt = `${text.flatAlt.replace("{item}", translated.name)}: ${translated.desc}`;
     return `
-      <div class="product-media is-flat">
+      <button class="product-media is-flat" ${zoom}>
         <img src="${escapeHtml(assetUrl(product.flat))}" alt="${escapeHtml(flatAlt)}" width="800" height="800" loading="lazy" decoding="async">
         <img class="product-swatch" src="${escapeHtml(assetUrl(product.swatch))}" alt="${escapeHtml(text.swatchAlt)}" width="240" height="240" loading="lazy" decoding="async">
-      </div>`;
+      </button>`;
   }
 
   return `
-      <div class="product-media">
+      <button class="product-media" ${zoom}>
         <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(`${translated.name}: ${translated.desc}`)}" width="800" height="800" loading="lazy" decoding="async">
+      </button>`;
+}
+
+// Janela com o modelo em grande: desenho e malha lado a lado, ou a foto.
+// Usa <dialog>: o Esc fecha, o foco fica lá dentro e volta ao cartão ao fechar.
+function setupZoom() {
+  let dialog = null;
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-zoom]");
+    if (!trigger) {
+      return;
+    }
+
+    const product = PRODUCTS.find((entry) => entry.id === trigger.dataset.zoom);
+    if (!product || typeof HTMLDialogElement === "undefined") {
+      return;
+    }
+
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.className = "zoom-dialog";
+      // Clicar fora da janela (no fundo escurecido) também fecha.
+      dialog.addEventListener("click", (clickEvent) => {
+        if (clickEvent.target === dialog || clickEvent.target.closest("[data-zoom-close]")) {
+          dialog.close();
+        }
+      });
+      document.body.append(dialog);
+    }
+
+    const lang = state.lang;
+    const text = SITE_TEXT[lang];
+    const translated = product[lang];
+    const media = product.flat
+      ? `<div class="zoom-media is-flat">
+          <img class="zoom-flat" src="${escapeHtml(assetUrl(product.flat))}" alt="${escapeHtml(`${text.flatAlt.replace("{item}", translated.name)}: ${translated.desc}`)}">
+          <figure class="zoom-swatch">
+            <img src="${escapeHtml(assetUrl(product.swatch))}" alt="${escapeHtml(text.swatchAlt)}">
+            <figcaption>${escapeHtml(text.swatchAlt)}</figcaption>
+          </figure>
+        </div>`
+      : `<div class="zoom-media"><img class="zoom-photo" src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(`${translated.name}: ${translated.desc}`)}"></div>`;
+
+    dialog.setAttribute("aria-label", `${translated.name} (${product.id})`);
+    dialog.innerHTML = `
+      <div class="zoom-inner">
+        <button class="zoom-close" type="button" data-zoom-close>${escapeHtml(text.zoomClose)}</button>
+        ${media}
+        <div class="zoom-text">
+          <span class="product-code">${escapeHtml(product.id)}</span>
+          <h2>${escapeHtml(translated.name)}</h2>
+          <p>${escapeHtml(translated.desc)}</p>
+          <p class="zoom-note">${escapeHtml(text.catalogAvailability)}</p>
+        </div>
       </div>`;
+    dialog.showModal();
+  });
 }
 
 function buildListButton(product, lang) {
